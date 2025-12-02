@@ -1,39 +1,39 @@
-import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 
 export const fetchTodos = createAsyncThunk(
-  "todos/fetchTodos",
-  async (_, { rejectWithValue }) => {
+  'todos/fetchTodos',
+  async (_, {rejectWithValue}) => {
     try {
-      const res = await fetch("https://dummyjson.com/todos");
+      const res = await fetch('https://dummyjson.com/todos');
       if (!res.ok) {
         const text = await res.text();
-        return rejectWithValue(text || "Failed to fetch");
+        return rejectWithValue(text || 'Failed to fetch');
       }
       const json = await res.json(); // { todos: [...], total, skip, limit }
       return json.todos;
     } catch (err) {
-      return rejectWithValue(err.message || "Network error");
+      return rejectWithValue(err.message || 'Network error');
     }
-  }
+  },
 );
 
 const todosSlice = createSlice({
-  name: "todos",
+  name: 'todos',
   initialState: {
     items: [],
     loading: false,
-    error: null
+    error: null,
   },
   reducers: {
     clearTodos(state) {
       state.items = [];
       state.loading = false;
       state.error = null;
-    }
+    },
   },
-  extraReducers: (builder) => {
+  extraReducers: builder => {
     builder
-      .addCase(fetchTodos.pending, (state) => {
+      .addCase(fetchTodos.pending, state => {
         state.loading = true;
         state.error = null;
       })
@@ -43,10 +43,10 @@ const todosSlice = createSlice({
       })
       .addCase(fetchTodos.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.payload || "Failed to fetch todos";
+        state.error = action.payload || 'Failed to fetch todos';
       });
-  }
+  },
 });
 
-export const { clearTodos } = todosSlice.actions;
+export const {clearTodos} = todosSlice.actions;
 export default todosSlice.reducer;

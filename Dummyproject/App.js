@@ -2,13 +2,12 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { NavigationContainer } from '@react-navigation/native';
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
+import SplashScreen from 'react-native-splash-screen';
 import { Provider, useDispatch } from 'react-redux';
 import AppNavigator from './src/navigation/AppNavigator';
 import { setUser } from './src/slices/authSlice';
 import store from './src/store';
-import SplashScreen from 'react-native-splash-screen';
 
- 
 function RootLoader() {
   const dispatch = useDispatch();
   const [loading, setLoading] = useState(true);
